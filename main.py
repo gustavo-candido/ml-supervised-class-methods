@@ -10,9 +10,11 @@ from sklearn.metrics import (
 import numpy as np
 import pandas as pd
 import stat_metrics
+import svm_model
 
 TARGET = "Diabetes_binary"
 DATASET_PATH = Path("data/diabetes.csv")
+SVM_SAMPLE_SIZE = 10000
 
 def readDataset(
     path: Path,
@@ -41,14 +43,51 @@ def evaluate(yTrue: pd.Series, yPred: np.ndarray, positiveLabel: int = 1) -> dic
     }
 
 
+def formatRatio(part: int, total: int) -> str:
+    if total == 0:
+        return f"{part} of 0 (n/a)"
+    return f"{part} of {total} ({part / total:.1%})"
+
+
 def printEvaluation(metrics: dict) -> None:
     for name in ["accuracy", "precision", "recall", "f1"]:
-        print(f"{name}: {metrics[name]}")
-    print(metrics["confusion_matrix"])
+        print(f"{name:>9}: {metrics[name]:.4f}")
+
+    (tn, fp), (fn, tp) = metrics["confusion_matrix"]
+    matrix = pd.DataFrame(
+        [[f"TN {tn}", f"FP {fp}"], [f"FN {fn}", f"TP {tp}"]],
+        index=["actual 0", "actual 1"],
+        columns=["predicted 0", "predicted 1"],
+    )
+    print("\nConfusion matrix:")
+    print(matrix)
+
+    print("\nSummary:")
+    print(f"  positives found:            {formatRatio(tp, tp + fn)}")
+    print(f"  positives missed:           {formatRatio(fn, tp + fn)}")
+    print(f"  correct positive alerts:    {formatRatio(tp, tp + fp)}")
+    print(f"  false alarms on negatives:  {formatRatio(fp, tn + fp)}")
 
 
 def predictAlwaysNegative(features: pd.DataFrame) -> np.ndarray:
     return np.zeros(len(features), dtype=int)
+
+
+def splitFeatures(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
+    return df.drop(columns=TARGET), df[TARGET]
+
+
+def runSvm(training: pd.DataFrame, test: pd.DataFrame) -> None:
+    # TODO: Swap to random sample of training data:
+    XTrain, yTrain = splitFeatures(training.iloc[:SVM_SAMPLE_SIZE])
+    XTest, yTest = splitFeatures(test)
+
+    for kernel in ["linear", "rbf"]:
+        search = svm_model.trainSvm(kernel, XTrain, yTrain)
+        print(f"\nSVM ({kernel})")
+        print(f"best params: {search.best_params_}")
+        print(f"cv f1: {search.best_score_}")
+        printEvaluation(evaluate(yTest, search.predict(XTest)))
 
 
 def main():
@@ -65,6 +104,9 @@ def main():
 
     print("\nBaseline:")
     printEvaluation(evaluate(data[TARGET], yPred))
+
+    training, test = readDataset(DATASET_PATH, split=True)
+    runSvm(training, test)
 
 
 if __name__ == "__main__":

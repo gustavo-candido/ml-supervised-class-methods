@@ -37,11 +37,59 @@ Diabetes_binary
 1                 35346    0.139333
 
 Baseline:
-accuracy: 0.8606669820245979
-precision: 0.0
-recall: 0.0
-f1: 0.0
-[[218334      0]
- [ 35346      0]]
+ accuracy: 0.8607
+precision: 0.0000
+   recall: 0.0000
+       f1: 0.0000
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0   TN 218334        FP 0
+actual 1    FN 35346        TP 0
+
+Summary:
+  positives found:            0 of 35346 (0.0%)
+  positives missed:           35346 of 35346 (100.0%)
+  correct positive alerts:    0 of 0 (n/a)
+  false alarms on negatives:  0 of 218334 (0.0%)
+
+SVM (linear)
+best params: {'svc__C': 10}
+cv f1: 0.462306887058143
+ accuracy: 0.7277
+precision: 0.3128
+   recall: 0.7712
+       f1: 0.4450
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0    TN 31379    FP 12173
+actual 1     FN 1644     TP 5540
+
+Summary:
+  positives found:            5540 of 7184 (77.1%)
+  positives missed:           1644 of 7184 (22.9%)
+  correct positive alerts:    5540 of 17713 (31.3%)
+  false alarms on negatives:  12173 of 43552 (28.0%)
+
+SVM (rbf)
+best params: {'svc__C': 1, 'svc__gamma': 'scale'}
+cv f1: 0.4643831914505565
+ accuracy: 0.7432
+precision: 0.3205
+   recall: 0.7261
+       f1: 0.4447
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0    TN 32492    FP 11060
+actual 1     FN 1968     TP 5216
+
+Summary:
+  positives found:            5216 of 7184 (72.6%)
+  positives missed:           1968 of 7184 (27.4%)
+  correct positive alerts:    5216 of 16276 (32.0%)
+  false alarms on negatives:  11060 of 43552 (25.4%)
+
 
 ```
