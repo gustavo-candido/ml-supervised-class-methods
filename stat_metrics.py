@@ -1,9 +1,6 @@
 from pathlib import Path
 import pandas as pd
 
-def readDataset(path: Path) -> pd.DataFrame:
-    return pd.read_csv(path)
-
 def mean(df: pd.DataFrame, columns: list[str]) -> pd.Series:
     return df[columns].mean()
 
