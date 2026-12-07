@@ -7,14 +7,16 @@ from sklearn.metrics import (
     recall_score,
 )
 
+import numpy as np
 import pandas as pd
 import stat_metrics
 
 TARGET = "Diabetes_binary"
+DATASET_PATH = Path("data/diabetes.csv")
 
 def readDataset(
     path: Path,
-    split: bool = True,
+    split: bool = False,
     trainSize: float = 0.8,
 ) -> list[pd.DataFrame]:
     data = pd.read_csv(path)
@@ -45,16 +47,24 @@ def printEvaluation(metrics: dict) -> None:
     print(metrics["confusion_matrix"])
 
 
+def predictAlwaysNegative(features: pd.DataFrame) -> np.ndarray:
+    return np.zeros(len(features), dtype=int)
+
 
 def main():
-    training, test = readDataset(Path("data/diabetes.csv"), trainSize=0.8)
-    data = pd.concat([training, test])
+    data, _ = readDataset(DATASET_PATH)
+    columns = data.columns.drop(TARGET).tolist()
 
-    columns = training.columns.drop(TARGET).tolist()
-    data_stats = stat_metrics.summary(data, columns)
+    print("Summary Statistics:")
+    print(stat_metrics.summary(data, columns))
 
-    print("Summary Statistics (training):")
-    print(data_stats)
+    print("\nClass distribution:")
+    print(stat_metrics.classDistribution(data, TARGET))
+
+    yPred = predictAlwaysNegative(data.drop(columns=TARGET))
+
+    print("\nBaseline:")
+    printEvaluation(evaluate(data[TARGET], yPred))
 
 
 if __name__ == "__main__":

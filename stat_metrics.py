@@ -34,3 +34,10 @@ def summary(df: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
         "median": median(df, columns),
         "max": maximum(df, columns),
     })
+
+
+def classDistribution(df: pd.DataFrame, target: str) -> pd.DataFrame:
+    return pd.DataFrame({
+        "count": df[target].value_counts(),
+        "proportion": df[target].value_counts(normalize=True),
+    })
