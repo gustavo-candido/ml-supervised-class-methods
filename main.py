@@ -1,7 +1,13 @@
 from pathlib import Path
+from sklearn.metrics import (
+    accuracy_score,
+    confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+)
 
 import pandas as pd
-
 import stat_metrics
 
 TARGET = "Diabetes_binary"
@@ -21,6 +27,23 @@ def readDataset(
     training = data.iloc[:n]
     test = data.iloc[n:]
     return [training, test]
+
+
+def evaluate(yTrue: pd.Series, yPred: np.ndarray, positiveLabel: int = 1) -> dict:
+    return {
+        "accuracy": accuracy_score(yTrue, yPred),
+        "precision": precision_score(yTrue, yPred, pos_label=positiveLabel, zero_division=0),
+        "recall": recall_score(yTrue, yPred, pos_label=positiveLabel, zero_division=0),
+        "f1": f1_score(yTrue, yPred, pos_label=positiveLabel, zero_division=0),
+        "confusion_matrix": confusion_matrix(yTrue, yPred),
+    }
+
+
+def printEvaluation(metrics: dict) -> None:
+    for name in ["accuracy", "precision", "recall", "f1"]:
+        print(f"{name}: {metrics[name]}")
+    print(metrics["confusion_matrix"])
+
 
 
 def main():
