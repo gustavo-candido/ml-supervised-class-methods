@@ -18,6 +18,7 @@ from pca_projection import (
     plotProjection,
     projectDataset,
 )
+import logistic_model
 import stat_metrics
 import svm_model
 
@@ -143,15 +144,46 @@ def runSvmPca(training: pd.DataFrame, test: pd.DataFrame, data: pd.DataFrame) ->
         print(f"best params: {search.best_params_}")
         print(f"cv f1: {search.best_score_}")
         printEvaluation(evaluate(yTest, search.predict(PTest)))
-        models[kernel] = search
+        models[f"SVM {kernel}"] = search
 
     plotDecisionBoundaries(models, projected, y, variance, FIGURES_DIR / "svm_pca_boundary.png")
+
+
+def runLogistic(training: pd.DataFrame, test: pd.DataFrame, data: pd.DataFrame) -> None:
+    XTrain, yTrain = splitFeatures(training)
+    XTest, yTest = splitFeatures(test)
+    X, y = splitFeatures(data)
+
+    search = logistic_model.trainLogistic(XTrain, yTrain)
+    print("\nLogistic regression")
+    print(f"best params: {search.best_params_}")
+    print(f"cv f1: {search.best_score_}")
+    printEvaluation(evaluate(yTest, search.predict(XTest)))
+
+    pca = fitPca(XTrain)
+    PTrain = projectDataset(pca, XTrain)
+    PTest = projectDataset(pca, XTest)
+
+    pcaSearch = logistic_model.trainLogistic(PTrain, yTrain)
+    print("\nLogistic regression PCA")
+    print(f"best params: {pcaSearch.best_params_}")
+    print(f"cv f1: {pcaSearch.best_score_}")
+    printEvaluation(evaluate(yTest, pcaSearch.predict(PTest)))
+
+    plotDecisionBoundaries(
+        {"Regressão logística": pcaSearch},
+        projectDataset(pca, X),
+        y,
+        explainedVariance(pca),
+        FIGURES_DIR / "logistic_pca_boundary.png",
+        showMargin=False,
+    )
 
 
 def main():
     training, test = readDataset(DATASET_PATH, split=True)
     data, _ = readDataset(DATASET_PATH)
-    runSvmPca(training, test, data)
+    runLogistic(training, test, data)
 
 
 if __name__ == "__main__":
