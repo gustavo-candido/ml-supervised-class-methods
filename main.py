@@ -19,6 +19,7 @@ from pca_projection import (
     plotProjection,
     projectDataset,
 )
+import knn_model
 import logistic_model
 import stat_metrics
 import svm_model
@@ -26,6 +27,7 @@ import svm_model
 TARGET = "Diabetes_binary"
 DATASET_PATH = Path("data/diabetes.csv")
 SVM_SAMPLE_SIZE = 10000
+KNN_SAMPLE_SIZE = SVM_SAMPLE_SIZE
 RANDOM_STATE = 42
 
 def readDataset(
@@ -183,11 +185,27 @@ def runPcaModels(training: pd.DataFrame, test: pd.DataFrame, data: pd.DataFrame)
     )
 
 
+def runKnn(training: pd.DataFrame, test: pd.DataFrame) -> None:
+    sample = stratifiedSample(training, KNN_SAMPLE_SIZE)
+    XTrain, yTrain = splitFeatures(sample)
+    XTest, yTest = splitFeatures(test)
+
+    threshold = yTrain.mean()
+    search = knn_model.trainKnn(XTrain, yTrain, threshold)
+
+    print(f"\nkNN (threshold {threshold:.4f})")
+    print(knn_model.scoresByK(search).round(4))
+
+    printSearch("kNN on training sample", search, XTrain, yTrain)
+    printSearch("kNN on test", search, XTest, yTest)
+
+
 def main():
     training, test = readDataset(DATASET_PATH, split=True)
     data, _ = readDataset(DATASET_PATH)
-    runLogistic(training, test)
-    runPcaModels(training, test, data)
+    # runLogistic(training, test)
+    # runPcaModels(training, test, data)
+    runKnn(training, test)
 
 
 if __name__ == "__main__":
