@@ -1,53 +1,47 @@
 
-kNN (threshold 0.1393)
-      train f1   cv f1  cv f1 std
-k                                
-1       0.9986  0.2908     0.0116
-5       0.5008  0.3686     0.0131
-15      0.4786  0.4040     0.0151
-51      0.4352  0.4110     0.0182
-101     0.4312  0.4165     0.0181
-201     0.4269  0.4195     0.0158
-501     0.4284  0.4244     0.0130
-1001    0.4311  0.4309     0.0191
-1501    0.4341  0.4328     0.0119
-2001    0.4328  0.4319     0.0116
-3001    0.4281  0.4303     0.0089
+=== Overview ===
+rows: 3810
+columns: 8 (7 features + target 'Class')
+duplicated rows: 0 (0.0%)
 
-kNN on training sample
-best params: {'estimator__knn__n_neighbors': 1501}
-cv f1: 0.4328359162024295
- accuracy: 0.7467
-precision: 0.3148
-   recall: 0.6956
-       f1: 0.4335
+=== Missing values ===
+none
 
-Confusion matrix:
-         predicted 0 predicted 1
-actual 0     TN 6498     FP 2109
-actual 1      FN 424      TP 969
+=== Target classes ===
+          count  proportion
+Class                      
+Osmancik   2180      0.5722
+Cammeo     1630      0.4278
 
-Summary:
-  positives found:            969 of 1393 (69.6%)
-  positives missed:           424 of 1393 (30.4%)
-  correct positive alerts:    969 of 3078 (31.5%)
-  false alarms on negatives:  2109 of 8607 (24.5%)
+number of classes: 2
+majority / minority ratio: 1.3
 
-kNN on test
-best params: {'estimator__knn__n_neighbors': 1501}
-cv f1: 0.4328359162024295
- accuracy: 0.7491
-precision: 0.3181
-   recall: 0.7004
-       f1: 0.4375
+=== Feature types ===
+numeric: 7
+categorical: 0
 
-Confusion matrix:
-         predicted 0 predicted 1
-actual 0    TN 33056    FP 10611
-actual 1     FN 2118     TP 4951
+=== Numeric summary ===
+                        mean     variance  ...        max  distinct
+Area               12667.728  3001097.869  ...  18913.000      2828
+Perimeter            454.239     1267.152  ...    548.446      3738
+Major_Axis_Length    188.776      304.456  ...    239.010      3808
+Minor_Axis_Length     86.314       32.831  ...    107.542      3804
+Eccentricity           0.887        0.000  ...      0.948      3803
+Convex_Area        12952.497  3157629.638  ...  19099.000      2857
+Extent                 0.662        0.006  ...      0.861      3804
 
-Summary:
-  positives found:            4951 of 7069 (70.0%)
-  positives missed:           2118 of 7069 (30.0%)
-  correct positive alerts:    4951 of 15562 (31.8%)
-  false alarms on negatives:  10611 of 43667 (24.3%)
+[7 rows x 7 columns]
+
+=== Correlation with target (numeric features) ===
+Major_Axis_Length    0.828
+Perimeter            0.807
+Convex_Area          0.750
+Area                 0.746
+Eccentricity         0.589
+Minor_Axis_Length    0.370
+Extent              -0.118
+dtype: float64
+
+=== Quick model (3-fold CV, up to 20000 rows, macro F1) ===
+ always majority class: 0.3639 (std 0.0002)
+   logistic regression: 0.9242 (std 0.0072)
