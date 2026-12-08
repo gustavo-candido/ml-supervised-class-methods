@@ -4,8 +4,10 @@ import kagglehub
 import pandas as pd
 from scipy.io import arff
 
+from paths import DATA_DIR
+
 KAGGLE_DATASET = "muratkokludataset/rice-dataset-commeo-and-osmancik"
-CSV_PATH = Path("data/rice.csv")
+CSV_PATH = DATA_DIR / "rice.csv"
 READERS = {
     ".csv": pd.read_csv,
     ".xlsx": pd.read_excel,

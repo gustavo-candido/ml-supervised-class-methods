@@ -1,8 +1,10 @@
 from pathlib import Path
 from sklearn.datasets import fetch_openml
 
+from paths import DATA_DIR
+
 OPENML_ID = 46841
-CSV_PATH = Path("data/diabetes.csv")
+CSV_PATH = DATA_DIR / "diabetes.csv"
 
 def downloadCsv():
     data = fetch_openml(data_id=OPENML_ID, as_frame=True, parser="liac-arff")

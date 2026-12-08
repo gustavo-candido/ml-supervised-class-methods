@@ -14,7 +14,6 @@ from sklearn.decomposition import PCA
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-FIGURES_DIR = Path("figures")
 COMPONENT_NAMES = ["PC1", "PC2"]
 
 def fitPca(X: pd.DataFrame, components: int = 2) -> Pipeline:

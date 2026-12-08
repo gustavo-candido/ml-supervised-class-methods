@@ -17,8 +17,8 @@ import knn_model
 import logistic_model
 import stat_metrics
 import svm_model
+from paths import DATA_DIR, outputDir, outputTo
 from pca_projection import (
-    FIGURES_DIR,
     componentLoadings,
     explainedVariance,
     fitPca,
@@ -45,8 +45,8 @@ class Dataset:
 
 
 DATASETS = {
-    "diabetes": Dataset("diabetes", Path("data/diabetes.csv"), "Diabetes_binary", plotGridSize=50, plotMinPerCell=20),
-    "rice": Dataset("rice", Path("data/rice.csv"), "Class", plotGridSize=25, plotMinPerCell=3),
+    "diabetes": Dataset("diabetes", DATA_DIR / "diabetes.csv", "Diabetes_binary", plotGridSize=50, plotMinPerCell=20),
+    "rice": Dataset("rice", DATA_DIR / "rice.csv", "Class", plotGridSize=25, plotMinPerCell=3),
 }
 METHODS = ["stats", "svm", "logistic", "knn", "pca"]
 
@@ -203,7 +203,7 @@ def runPcaModels(dataset: Dataset, training: pd.DataFrame, test: pd.DataFrame, d
         projected,
         y,
         variance,
-        FIGURES_DIR / f"{dataset.name}_pca_projection.png",
+        outputDir("pca") / f"{dataset.name}_pca_projection.png",
         gridSize=dataset.plotGridSize,
         minPerCell=dataset.plotMinPerCell,
     )
@@ -228,7 +228,7 @@ def runPcaModels(dataset: Dataset, training: pd.DataFrame, test: pd.DataFrame, d
         projected,
         y,
         variance,
-        FIGURES_DIR / f"{dataset.name}_pca_boundaries.png",
+        outputDir("pca") / f"{dataset.name}_pca_boundaries.png",
         gridSize=dataset.plotGridSize,
         minPerCell=dataset.plotMinPerCell,
         marginModels=("SVM linear", "SVM rbf"),
@@ -244,18 +244,18 @@ def main():
     dataset = DATASETS[args.dataset]
     training, test = readDataset(dataset, split=True)
     data, _ = readDataset(dataset)
-    print(f"Dataset: {dataset.name} (training {len(training)}, test {len(test)})")
+    runners = {
+        "stats": lambda: runStats(dataset, data, test),
+        "svm": lambda: runSvm(dataset, training, test),
+        "logistic": lambda: runLogistic(dataset, training, test),
+        "knn": lambda: runKnn(dataset, training, test),
+        "pca": lambda: runPcaModels(dataset, training, test, data),
+    }
 
-    if "stats" in args.methods:
-        runStats(dataset, data, test)
-    if "svm" in args.methods:
-        runSvm(dataset, training, test)
-    if "logistic" in args.methods:
-        runLogistic(dataset, training, test)
-    if "knn" in args.methods:
-        runKnn(dataset, training, test)
-    if "pca" in args.methods:
-        runPcaModels(dataset, training, test, data)
+    for method in args.methods:
+        with outputTo(method, dataset.name):
+            print(f"Dataset: {dataset.name} (training {len(training)}, test {len(test)})")
+            runners[method]()
 
 
 if __name__ == "__main__":

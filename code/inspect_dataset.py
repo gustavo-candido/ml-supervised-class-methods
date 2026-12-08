@@ -11,6 +11,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 import stat_metrics
+from paths import outputTo
 
 pd.set_option("display.width", 200)
 pd.set_option("display.max_columns", None)
@@ -146,14 +147,15 @@ def main():
         df = keepTopClasses(df, args.target, args.top_classes)
     X, y = df.drop(columns=args.target), df[args.target]
 
-    printOverview(df, args.target)
-    printMissing(df)
-    printClasses(df, args.target)
-    printFeatureTypes(X)
-    printNumericSummary(X)
-    printCorrelations(X, y)
-    if not args.skip_model:
-        printQuickModel(X, y)
+    with outputTo("inspect", args.path.stem):
+        printOverview(df, args.target)
+        printMissing(df)
+        printClasses(df, args.target)
+        printFeatureTypes(X)
+        printNumericSummary(X)
+        printCorrelations(X, y)
+        if not args.skip_model:
+            printQuickModel(X, y)
 
 
 if __name__ == "__main__":

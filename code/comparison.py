@@ -11,7 +11,8 @@ import pandas as pd
 from scipy.stats import binomtest
 
 from main import DATASETS, Dataset, evaluate, readDataset, runKnn, runLogistic, runSvm, splitFeatures
-from pca_projection import FIGURES_DIR, saveFigure
+from paths import ROOT_DIR, outputDir, outputTo
+from pca_projection import saveFigure
 
 SIGNIFICANCE_LEVEL = 0.05
 METRIC_LABELS = {
@@ -94,8 +95,13 @@ def main():
     parser.add_argument("--datasets", nargs="+", choices=DATASETS, default=list(DATASETS))
     args = parser.parse_args()
 
+    with outputTo("comparison", "comparison"):
+        compareDatasets(args.datasets)
+
+
+def compareDatasets(names: list[str]) -> None:
     tables = {}
-    for name in args.datasets:
+    for name in names:
         yTest, predictions = collectPredictions(DATASETS[name])
         table = metricsTable(yTest, predictions)
         tables[DATASET_TITLES[name]] = table
@@ -105,8 +111,9 @@ def main():
         print(f"\nMcNemar tests (significance level {SIGNIFICANCE_LEVEL} / number of pairs):")
         print(pairwiseMcnemar(yTest, predictions).round(4).to_string(index=False))
 
-    plotComparison(tables, FIGURES_DIR / "comparison.png")
-    print(f"\nFigure saved to {FIGURES_DIR / 'comparison.png'}")
+    path = outputDir("comparison") / "comparison.png"
+    plotComparison(tables, path)
+    print(f"\nFigure saved to {path.relative_to(ROOT_DIR)}")
 
 
 if __name__ == "__main__":
