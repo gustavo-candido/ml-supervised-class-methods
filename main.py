@@ -9,6 +9,15 @@ from sklearn.metrics import (
 
 import numpy as np
 import pandas as pd
+from pca_projection import (
+    FIGURES_DIR,
+    componentLoadings,
+    explainedVariance,
+    fitPca,
+    plotDecisionBoundaries,
+    plotProjection,
+    projectDataset,
+)
 import stat_metrics
 import svm_model
 
@@ -90,7 +99,7 @@ def runSvm(training: pd.DataFrame, test: pd.DataFrame) -> None:
         printEvaluation(evaluate(yTest, search.predict(XTest)))
 
 
-def main():
+def test():
     data, _ = readDataset(DATASET_PATH)
     columns = data.columns.drop(TARGET).tolist()
 
@@ -107,6 +116,42 @@ def main():
 
     training, test = readDataset(DATASET_PATH, split=True)
     runSvm(training, test)
+
+def runSvmPca(training: pd.DataFrame, test: pd.DataFrame, data: pd.DataFrame) -> None:
+    XTrain, yTrain = splitFeatures(training)
+    XTest, yTest = splitFeatures(test)
+    X, y = splitFeatures(data)
+
+    pca = fitPca(XTrain)
+    variance = explainedVariance(pca)
+
+    print(f"Explained variance: {variance.round(4)} (total {variance.sum():.4f})")
+    print("\nLoadings:")
+    print(componentLoadings(pca, XTrain.columns.tolist()).round(2))
+
+    projected = projectDataset(pca, X)
+    plotProjection(projected, y, variance, FIGURES_DIR / "pca_projection.png")
+
+    # TODO: Swap to random sample of training data:
+    PTrain = projectDataset(pca, XTrain.iloc[:SVM_SAMPLE_SIZE])
+    PTest = projectDataset(pca, XTest)
+
+    models = {}
+    for kernel in ["linear", "rbf"]:
+        search = svm_model.trainSvm(kernel, PTrain, yTrain.iloc[:SVM_SAMPLE_SIZE])
+        print(f"\nSVM PCA ({kernel})")
+        print(f"best params: {search.best_params_}")
+        print(f"cv f1: {search.best_score_}")
+        printEvaluation(evaluate(yTest, search.predict(PTest)))
+        models[kernel] = search
+
+    plotDecisionBoundaries(models, projected, y, variance, FIGURES_DIR / "svm_pca_boundary.png")
+
+
+def main():
+    training, test = readDataset(DATASET_PATH, split=True)
+    data, _ = readDataset(DATASET_PATH)
+    runSvmPca(training, test, data)
 
 
 if __name__ == "__main__":
