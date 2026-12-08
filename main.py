@@ -9,6 +9,7 @@ from sklearn.metrics import (
 
 import numpy as np
 import pandas as pd
+from sklearn.model_selection import train_test_split
 from pca_projection import (
     FIGURES_DIR,
     componentLoadings,
@@ -25,6 +26,7 @@ import svm_model
 TARGET = "Diabetes_binary"
 DATASET_PATH = Path("data/diabetes.csv")
 SVM_SAMPLE_SIZE = 10000
+RANDOM_STATE = 42
 
 def readDataset(
     path: Path,
@@ -36,11 +38,23 @@ def readDataset(
     if not split:
         return [data, data.iloc[0:0]]
 
-    # TODO: Swap to random split:
-    n = int(len(data) * trainSize)
-    training = data.iloc[:n]
-    test = data.iloc[n:]
+    training, test = train_test_split(
+        data,
+        train_size=trainSize,
+        stratify=data[TARGET],
+        random_state=RANDOM_STATE,
+    )
     return [training, test]
+
+
+def stratifiedSample(df: pd.DataFrame, size: int) -> pd.DataFrame:
+    sample, _ = train_test_split(
+        df,
+        train_size=size,
+        stratify=df[TARGET],
+        random_state=RANDOM_STATE,
+    )
+    return sample
 
 
 def evaluate(yTrue: pd.Series, yPred: np.ndarray, positiveLabel: int = 1) -> dict:
@@ -88,16 +102,12 @@ def splitFeatures(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
 
 
 def runSvm(training: pd.DataFrame, test: pd.DataFrame) -> None:
-    # TODO: Swap to random sample of training data:
-    XTrain, yTrain = splitFeatures(training.iloc[:SVM_SAMPLE_SIZE])
+    XTrain, yTrain = splitFeatures(stratifiedSample(training, SVM_SAMPLE_SIZE))
     XTest, yTest = splitFeatures(test)
 
     for kernel in ["linear", "rbf"]:
         search = svm_model.trainSvm(kernel, XTrain, yTrain)
-        print(f"\nSVM ({kernel})")
-        print(f"best params: {search.best_params_}")
-        print(f"cv f1: {search.best_score_}")
-        printEvaluation(evaluate(yTest, search.predict(XTest)))
+        printSearch(f"SVM ({kernel})", search, XTest, yTest)
 
 
 def test():
@@ -118,7 +128,22 @@ def test():
     training, test = readDataset(DATASET_PATH, split=True)
     runSvm(training, test)
 
-def runSvmPca(training: pd.DataFrame, test: pd.DataFrame, data: pd.DataFrame) -> None:
+def printSearch(title: str, search, X: pd.DataFrame, y: pd.Series) -> None:
+    print(f"\n{title}")
+    print(f"best params: {search.best_params_}")
+    print(f"cv f1: {search.best_score_}")
+    printEvaluation(evaluate(y, search.predict(X)))
+
+
+def runLogistic(training: pd.DataFrame, test: pd.DataFrame) -> None:
+    XTrain, yTrain = splitFeatures(training)
+    XTest, yTest = splitFeatures(test)
+
+    search = logistic_model.trainLogistic(XTrain, yTrain)
+    printSearch("Logistic regression", search, XTest, yTest)
+
+
+def runPcaModels(training: pd.DataFrame, test: pd.DataFrame, data: pd.DataFrame) -> None:
     XTrain, yTrain = splitFeatures(training)
     XTest, yTest = splitFeatures(test)
     X, y = splitFeatures(data)
@@ -133,57 +158,36 @@ def runSvmPca(training: pd.DataFrame, test: pd.DataFrame, data: pd.DataFrame) ->
     projected = projectDataset(pca, X)
     plotProjection(projected, y, variance, FIGURES_DIR / "pca_projection.png")
 
-    # TODO: Swap to random sample of training data:
-    PTrain = projectDataset(pca, XTrain.iloc[:SVM_SAMPLE_SIZE])
+    XSample, ySample = splitFeatures(stratifiedSample(training, SVM_SAMPLE_SIZE))
+    PSample = projectDataset(pca, XSample)
+    PTrain = projectDataset(pca, XTrain)
     PTest = projectDataset(pca, XTest)
 
     models = {}
     for kernel in ["linear", "rbf"]:
-        search = svm_model.trainSvm(kernel, PTrain, yTrain.iloc[:SVM_SAMPLE_SIZE])
-        print(f"\nSVM PCA ({kernel})")
-        print(f"best params: {search.best_params_}")
-        print(f"cv f1: {search.best_score_}")
-        printEvaluation(evaluate(yTest, search.predict(PTest)))
+        search = svm_model.trainSvm(kernel, PSample, ySample)
+        printSearch(f"SVM PCA ({kernel})", search, PTest, yTest)
         models[f"SVM {kernel}"] = search
 
-    plotDecisionBoundaries(models, projected, y, variance, FIGURES_DIR / "svm_pca_boundary.png")
-
-
-def runLogistic(training: pd.DataFrame, test: pd.DataFrame, data: pd.DataFrame) -> None:
-    XTrain, yTrain = splitFeatures(training)
-    XTest, yTest = splitFeatures(test)
-    X, y = splitFeatures(data)
-
-    search = logistic_model.trainLogistic(XTrain, yTrain)
-    print("\nLogistic regression")
-    print(f"best params: {search.best_params_}")
-    print(f"cv f1: {search.best_score_}")
-    printEvaluation(evaluate(yTest, search.predict(XTest)))
-
-    pca = fitPca(XTrain)
-    PTrain = projectDataset(pca, XTrain)
-    PTest = projectDataset(pca, XTest)
-
-    pcaSearch = logistic_model.trainLogistic(PTrain, yTrain)
-    print("\nLogistic regression PCA")
-    print(f"best params: {pcaSearch.best_params_}")
-    print(f"cv f1: {pcaSearch.best_score_}")
-    printEvaluation(evaluate(yTest, pcaSearch.predict(PTest)))
+    search = logistic_model.trainLogistic(PTrain, yTrain)
+    printSearch("Logistic regression PCA", search, PTest, yTest)
+    models["Regressão logística"] = search
 
     plotDecisionBoundaries(
-        {"Regressão logística": pcaSearch},
-        projectDataset(pca, X),
+        models,
+        projected,
         y,
-        explainedVariance(pca),
-        FIGURES_DIR / "logistic_pca_boundary.png",
-        showMargin=False,
+        variance,
+        FIGURES_DIR / "pca_boundaries.png",
+        marginModels=("SVM linear", "SVM rbf"),
     )
 
 
 def main():
     training, test = readDataset(DATASET_PATH, split=True)
     data, _ = readDataset(DATASET_PATH)
-    runLogistic(training, test, data)
+    runLogistic(training, test)
+    runPcaModels(training, test, data)
 
 
 if __name__ == "__main__":

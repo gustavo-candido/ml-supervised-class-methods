@@ -114,7 +114,7 @@ def plotDecisionBoundaries(
     gridSize: int = 50,
     minPeoplePerCell: int = 20,
     resolution: int = 300,
-    showMargin: bool = True,
+    marginModels: tuple[str, ...] = (),
 ) -> None:
     extent = projectionExtent(projected)
     fig, axes = plt.subplots(1, len(models), figsize=(5.5 * len(models), 4.5), sharex=True, sharey=True, squeeze=False)
@@ -124,13 +124,13 @@ def plotDecisionBoundaries(
         g1, g2, scores = decisionGrid(model, extent, resolution)
         ax.contourf(g1, g2, scores, levels=[0, np.inf], colors="black", alpha=0.12)
         ax.contour(g1, g2, scores, levels=[0], colors="black", linewidths=1.5)
-        if showMargin:
+        if name in marginModels:
             ax.contour(g1, g2, scores, levels=[-1, 1], colors="black", linewidths=0.8, linestyles="dashed")
         ax.set_title(name)
         ax.set_xlabel(axisLabel(COMPONENT_NAMES[0], variance[0]))
 
     axes[0][0].set_ylabel(axisLabel(COMPONENT_NAMES[1], variance[1]))
-    axes[0][0].legend(handles=boundaryLegend(showMargin), loc="lower left", fontsize=8)
+    axes[0][0].legend(handles=boundaryLegend(len(marginModels) > 0), loc="lower left", fontsize=8)
     fig.colorbar(rates, ax=axes[0].tolist(), label="Proporção da classe 1")
     saveFigure(fig, path)
 
