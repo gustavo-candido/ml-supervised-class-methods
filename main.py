@@ -147,26 +147,30 @@ def runStats(dataset: Dataset, data: pd.DataFrame, test: pd.DataFrame) -> None:
     printEvaluation(evaluate(yTest, predictAlwaysNegative(XTest)))
 
 
-def runSvm(dataset: Dataset, training: pd.DataFrame, test: pd.DataFrame) -> None:
+def runSvm(dataset: Dataset, training: pd.DataFrame, test: pd.DataFrame) -> dict[str, np.ndarray]:
     sample = stratifiedSample(training, dataset.target, SVM_SAMPLE_SIZE)
     XTrain, yTrain = splitFeatures(sample, dataset.target)
     XTest, yTest = splitFeatures(test, dataset.target)
 
     print(f"\nSVM training size: {len(sample)}")
-    for kernel in ["linear", "rbf"]:
+    predictions = {}
+    for kernel, name in [("linear", "SVM linear"), ("rbf", "SVM RBF")]:
         search = svm_model.trainSvm(kernel, XTrain, yTrain)
         printSearch(f"SVM ({kernel})", search, XTest, yTest)
+        predictions[name] = search.predict(XTest)
+    return predictions
 
 
-def runLogistic(dataset: Dataset, training: pd.DataFrame, test: pd.DataFrame) -> None:
+def runLogistic(dataset: Dataset, training: pd.DataFrame, test: pd.DataFrame) -> dict[str, np.ndarray]:
     XTrain, yTrain = splitFeatures(training, dataset.target)
     XTest, yTest = splitFeatures(test, dataset.target)
 
     search = logistic_model.trainLogistic(XTrain, yTrain)
     printSearch("Logistic regression", search, XTest, yTest)
+    return {"Regressão logística": search.predict(XTest)}
 
 
-def runKnn(dataset: Dataset, training: pd.DataFrame, test: pd.DataFrame) -> None:
+def runKnn(dataset: Dataset, training: pd.DataFrame, test: pd.DataFrame) -> dict[str, np.ndarray]:
     sample = stratifiedSample(training, dataset.target, KNN_SAMPLE_SIZE)
     XTrain, yTrain = splitFeatures(sample, dataset.target)
     XTest, yTest = splitFeatures(test, dataset.target)
@@ -179,6 +183,7 @@ def runKnn(dataset: Dataset, training: pd.DataFrame, test: pd.DataFrame) -> None
 
     printSearch("kNN on training sample", search, XTrain, yTrain)
     printSearch("kNN on test", search, XTest, yTest)
+    return {"kNN": search.predict(XTest)}
 
 
 def runPcaModels(dataset: Dataset, training: pd.DataFrame, test: pd.DataFrame, data: pd.DataFrame) -> None:
