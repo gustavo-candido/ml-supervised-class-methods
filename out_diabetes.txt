@@ -1,0 +1,243 @@
+Dataset: diabetes (training 202944, test 50736)
+
+Summary statistics:
+                           mean   variance       std  min  median  max
+HighBP                 0.429001   0.244960  0.494934    0     0.0    1
+HighChol               0.424121   0.244243  0.494210    0     0.0    1
+CholCheck              0.962670   0.035937  0.189571    0     1.0    1
+BMI                   28.382364  43.674839  6.608694   12    27.0   98
+Smoker                 0.443169   0.246771  0.496761    0     0.0    1
+Stroke                 0.040571   0.038925  0.197294    0     0.0    1
+HeartDiseaseorAttack   0.094186   0.085315  0.292087    0     0.0    1
+PhysActivity           0.756544   0.184186  0.429169    0     1.0    1
+Fruits                 0.634256   0.231976  0.481639    0     1.0    1
+Veggies                0.811420   0.153018  0.391175    0     1.0    1
+HvyAlcoholConsump      0.056197   0.053039  0.230302    0     0.0    1
+AnyHealthcare          0.951053   0.046552  0.215759    0     1.0    1
+NoDocbcCost            0.084177   0.077091  0.277654    0     0.0    1
+GenHlth                2.511392   1.141644  1.068477    1     2.0    5
+MentHlth               3.184772  54.950296  7.412847    0     0.0   30
+PhysHlth               4.242081  76.002675  8.717951    0     0.0   30
+DiffWalk               0.168224   0.139925  0.374066    0     0.0    1
+Sex                    0.440342   0.246442  0.496429    0     0.0    1
+Age                    8.032119   9.328262  3.054220    1     8.0   13
+Education              5.050434   0.971751  0.985774    1     5.0    6
+Income                 6.053875   4.289652  2.071148    1     7.0    8
+
+Class distribution:
+                  count  proportion
+Diabetes_binary                    
+0                218334    0.860667
+1                 35346    0.139333
+
+Baseline (always predicts 0) on test:
+ accuracy: 0.8607
+precision: 0.0000
+   recall: 0.0000
+       f1: 0.0000
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0    TN 43667        FP 0
+actual 1     FN 7069        TP 0
+
+Summary:
+  positives found:            0 of 7069 (0.0%)
+  positives missed:           7069 of 7069 (100.0%)
+  correct positive alerts:    0 of 0 (n/a)
+  false alarms on negatives:  0 of 43667 (0.0%)
+
+SVM training size: 10000
+
+SVM (linear)
+best params: {'svc__C': 0.1}
+cv f1: 0.4372463410295744
+ accuracy: 0.7140
+precision: 0.3001
+   recall: 0.7905
+       f1: 0.4351
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0    TN 30635    FP 13032
+actual 1     FN 1481     TP 5588
+
+Summary:
+  positives found:            5588 of 7069 (79.0%)
+  positives missed:           1481 of 7069 (21.0%)
+  correct positive alerts:    5588 of 18620 (30.0%)
+  false alarms on negatives:  13032 of 43667 (29.8%)
+
+SVM (rbf)
+best params: {'svc__C': 1, 'svc__gamma': 0.01}
+cv f1: 0.4325453438974488
+ accuracy: 0.7031
+precision: 0.2939
+   recall: 0.8065
+       f1: 0.4308
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0    TN 29970    FP 13697
+actual 1     FN 1368     TP 5701
+
+Summary:
+  positives found:            5701 of 7069 (80.6%)
+  positives missed:           1368 of 7069 (19.4%)
+  correct positive alerts:    5701 of 19398 (29.4%)
+  false alarms on negatives:  13697 of 43667 (31.4%)
+
+Logistic regression
+best params: {'logistic__C': 0.0001}
+cv f1: 0.4434931124735894
+ accuracy: 0.7319
+precision: 0.3103
+   recall: 0.7560
+       f1: 0.4400
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0    TN 31788    FP 11879
+actual 1     FN 1725     TP 5344
+
+Summary:
+  positives found:            5344 of 7069 (75.6%)
+  positives missed:           1725 of 7069 (24.4%)
+  correct positive alerts:    5344 of 17223 (31.0%)
+  false alarms on negatives:  11879 of 43667 (27.2%)
+
+kNN (training size 10000, threshold 0.1393)
+      train f1   cv f1  cv f1 std
+k                                
+1       0.9986  0.2908     0.0116
+5       0.5008  0.3686     0.0131
+15      0.4786  0.4040     0.0151
+51      0.4352  0.4110     0.0182
+101     0.4312  0.4165     0.0181
+201     0.4269  0.4195     0.0158
+501     0.4284  0.4244     0.0130
+1001    0.4311  0.4309     0.0191
+1501    0.4341  0.4328     0.0119
+2001    0.4328  0.4319     0.0116
+3001    0.4281  0.4303     0.0089
+
+kNN on training sample
+best params: {'estimator__knn__n_neighbors': 1501}
+cv f1: 0.4328359162024295
+ accuracy: 0.7467
+precision: 0.3148
+   recall: 0.6956
+       f1: 0.4335
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0     TN 6498     FP 2109
+actual 1      FN 424      TP 969
+
+Summary:
+  positives found:            969 of 1393 (69.6%)
+  positives missed:           424 of 1393 (30.4%)
+  correct positive alerts:    969 of 3078 (31.5%)
+  false alarms on negatives:  2109 of 8607 (24.5%)
+
+kNN on test
+best params: {'estimator__knn__n_neighbors': 1501}
+cv f1: 0.4328359162024295
+ accuracy: 0.7491
+precision: 0.3181
+   recall: 0.7004
+       f1: 0.4375
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0    TN 33056    FP 10611
+actual 1     FN 2118     TP 4951
+
+Summary:
+  positives found:            4951 of 7069 (70.0%)
+  positives missed:           2118 of 7069 (30.0%)
+  correct positive alerts:    4951 of 15562 (31.8%)
+  false alarms on negatives:  10611 of 43667 (24.3%)
+
+Explained variance: [0.167  0.0841] (total 0.2511)
+
+Loadings:
+                       PC1   PC2
+HighBP                0.26  0.32
+HighChol              0.19  0.31
+CholCheck             0.04  0.24
+BMI                   0.17 -0.02
+Smoker                0.16  0.03
+Stroke                0.17  0.13
+HeartDiseaseorAttack  0.22  0.24
+PhysActivity         -0.24  0.08
+Fruits               -0.10  0.16
+Veggies              -0.13  0.12
+HvyAlcoholConsump    -0.03 -0.04
+AnyHealthcare        -0.05  0.37
+NoDocbcCost           0.14 -0.36
+GenHlth               0.41 -0.03
+MentHlth              0.22 -0.25
+PhysHlth              0.34 -0.08
+DiffWalk              0.36  0.02
+Sex                  -0.02  0.09
+Age                   0.17  0.47
+Education            -0.26  0.15
+Income               -0.32  0.19
+
+SVM PCA (linear)
+best params: {'svc__C': 1}
+cv f1: 0.41413909247799807
+ accuracy: 0.7200
+precision: 0.2939
+   recall: 0.7196
+       f1: 0.4173
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0    TN 31445    FP 12222
+actual 1     FN 1982     TP 5087
+
+Summary:
+  positives found:            5087 of 7069 (72.0%)
+  positives missed:           1982 of 7069 (28.0%)
+  correct positive alerts:    5087 of 17309 (29.4%)
+  false alarms on negatives:  12222 of 43667 (28.0%)
+
+SVM PCA (rbf)
+best params: {'svc__C': 0.1, 'svc__gamma': 0.01}
+cv f1: 0.4145115336330232
+ accuracy: 0.7211
+precision: 0.2943
+   recall: 0.7164
+       f1: 0.4172
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0    TN 31524    FP 12143
+actual 1     FN 2005     TP 5064
+
+Summary:
+  positives found:            5064 of 7069 (71.6%)
+  positives missed:           2005 of 7069 (28.4%)
+  correct positive alerts:    5064 of 17207 (29.4%)
+  false alarms on negatives:  12143 of 43667 (27.8%)
+
+Logistic regression PCA
+best params: {'logistic__C': 1e-05}
+cv f1: 0.42373237258625773
+ accuracy: 0.7392
+precision: 0.3050
+   recall: 0.6814
+       f1: 0.4213
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0    TN 32688    FP 10979
+actual 1     FN 2252     TP 4817
+
+Summary:
+  positives found:            4817 of 7069 (68.1%)
+  positives missed:           2252 of 7069 (31.9%)
+  correct positive alerts:    4817 of 15796 (30.5%)
+  false alarms on negatives:  10979 of 43667 (25.1%)

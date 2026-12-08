@@ -50,12 +50,12 @@ def drawClassRate(
     y: pd.Series,
     extent: tuple[float, float, float, float],
     gridSize: int,
-    minPeoplePerCell: int,
+    minPerCell: int,
 ):
     return ax.hexbin(
         projected[COMPONENT_NAMES[0]], projected[COMPONENT_NAMES[1]], C=y,
         reduce_C_function=np.mean, gridsize=gridSize, extent=extent,
-        mincnt=minPeoplePerCell, vmin=0, vmax=1, cmap="RdYlBu_r",
+        mincnt=minPerCell, vmin=0, vmax=1, cmap="RdYlBu_r",
     )
 
 
@@ -70,7 +70,7 @@ def plotProjection(
     variance: np.ndarray,
     path: Path,
     gridSize: int = 50,
-    minPeoplePerCell: int = 20,
+    minPerCell: int = 20,
 ) -> None:
     extent = projectionExtent(projected)
     x1, x2 = projected[COMPONENT_NAMES[0]], projected[COMPONENT_NAMES[1]]
@@ -78,12 +78,12 @@ def plotProjection(
     fig, (axCount, axRate) = plt.subplots(1, 2, figsize=(11, 4.5), sharex=True, sharey=True)
 
     counts = axCount.hexbin(x1, x2, gridsize=gridSize, extent=extent, mincnt=1, norm=LogNorm(), cmap="Greys")
-    fig.colorbar(counts, ax=axCount, label="Número de pessoas")
+    fig.colorbar(counts, ax=axCount, label="Número de exemplos")
     axCount.set_title("Densidade dos dados")
 
-    rates = drawClassRate(axRate, projected, y, extent, gridSize, minPeoplePerCell)
+    rates = drawClassRate(axRate, projected, y, extent, gridSize, minPerCell)
     fig.colorbar(rates, ax=axRate, label="Proporção da classe 1")
-    axRate.set_title(f"Proporção da classe 1 (células com ≥ {minPeoplePerCell} pessoas)")
+    axRate.set_title(f"Proporção da classe 1 (células com ≥ {minPerCell} exemplos)")
 
     for ax in (axCount, axRate):
         ax.set_xlabel(axisLabel(COMPONENT_NAMES[0], variance[0]))
@@ -112,7 +112,7 @@ def plotDecisionBoundaries(
     variance: np.ndarray,
     path: Path,
     gridSize: int = 50,
-    minPeoplePerCell: int = 20,
+    minPerCell: int = 20,
     resolution: int = 300,
     marginModels: tuple[str, ...] = (),
 ) -> None:
@@ -120,7 +120,7 @@ def plotDecisionBoundaries(
     fig, axes = plt.subplots(1, len(models), figsize=(5.5 * len(models), 4.5), sharex=True, sharey=True, squeeze=False)
 
     for ax, (name, model) in zip(axes[0], models.items()):
-        rates = drawClassRate(ax, projected, y, extent, gridSize, minPeoplePerCell)
+        rates = drawClassRate(ax, projected, y, extent, gridSize, minPerCell)
         g1, g2, scores = decisionGrid(model, extent, resolution)
         ax.contourf(g1, g2, scores, levels=[0, np.inf], colors="black", alpha=0.12)
         ax.contour(g1, g2, scores, levels=[0], colors="black", linewidths=1.5)

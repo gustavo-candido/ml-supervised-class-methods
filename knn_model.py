@@ -4,12 +4,20 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-PARAM_GRID = {
-    "estimator__knn__n_neighbors": [1, 5, 15, 51, 101, 201, 501, 1001, 1501, 2001, 3001],
-}
+K_VALUES = [1, 5, 15, 51, 101, 201, 501, 1001, 1501, 2001, 3001]
 
 
-def buildKnnSearch(threshold: float, folds: int = 5, randomState: int = 42) -> GridSearchCV:
+def paramGrid(trainingSize: int, folds: int) -> dict:
+    largestFoldSize = trainingSize - trainingSize // folds
+    return {"estimator__knn__n_neighbors": [k for k in K_VALUES if k < largestFoldSize]}
+
+
+def buildKnnSearch(
+    threshold: float,
+    trainingSize: int,
+    folds: int = 5,
+    randomState: int = 42,
+) -> GridSearchCV:
     pipeline = Pipeline([
         ("scaler", StandardScaler()),
         ("knn", KNeighborsClassifier()),
@@ -17,7 +25,7 @@ def buildKnnSearch(threshold: float, folds: int = 5, randomState: int = 42) -> G
     model = FixedThresholdClassifier(pipeline, threshold=threshold, response_method="predict_proba")
     return GridSearchCV(
         model,
-        PARAM_GRID,
+        paramGrid(trainingSize, folds),
         cv=StratifiedKFold(n_splits=folds, shuffle=True, random_state=randomState),
         scoring="f1",
         n_jobs=-1,
@@ -32,7 +40,7 @@ def trainKnn(
     folds: int = 5,
     randomState: int = 42,
 ) -> GridSearchCV:
-    search = buildKnnSearch(threshold, folds, randomState)
+    search = buildKnnSearch(threshold, len(X), folds, randomState)
     search.fit(X, y)
     return search
 
