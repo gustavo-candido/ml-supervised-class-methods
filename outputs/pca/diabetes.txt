@@ -1,0 +1,84 @@
+Dataset: diabetes (training 202944, test 50736)
+
+Explained variance: [0.167  0.0841] (total 0.2511)
+
+Loadings:
+                       PC1   PC2
+HighBP                0.26  0.32
+HighChol              0.19  0.31
+CholCheck             0.04  0.24
+BMI                   0.17 -0.02
+Smoker                0.16  0.03
+Stroke                0.17  0.13
+HeartDiseaseorAttack  0.22  0.24
+PhysActivity         -0.24  0.08
+Fruits               -0.10  0.16
+Veggies              -0.13  0.12
+HvyAlcoholConsump    -0.03 -0.04
+AnyHealthcare        -0.05  0.37
+NoDocbcCost           0.14 -0.36
+GenHlth               0.41 -0.03
+MentHlth              0.22 -0.25
+PhysHlth              0.34 -0.08
+DiffWalk              0.36  0.02
+Sex                  -0.02  0.09
+Age                   0.17  0.47
+Education            -0.26  0.15
+Income               -0.32  0.19
+
+SVM PCA (linear)
+best params: {'svc__C': 1}
+cv f1: 0.41413909247799807
+ accuracy: 0.7200
+precision: 0.2939
+   recall: 0.7196
+       f1: 0.4173
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0    TN 31445    FP 12222
+actual 1     FN 1982     TP 5087
+
+Summary:
+  positives found:            5087 of 7069 (72.0%)
+  positives missed:           1982 of 7069 (28.0%)
+  correct positive alerts:    5087 of 17309 (29.4%)
+  false alarms on negatives:  12222 of 43667 (28.0%)
+
+SVM PCA (rbf)
+best params: {'svc__C': 0.1, 'svc__gamma': 0.01}
+cv f1: 0.4145115336330232
+ accuracy: 0.7211
+precision: 0.2943
+   recall: 0.7164
+       f1: 0.4172
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0    TN 31524    FP 12143
+actual 1     FN 2005     TP 5064
+
+Summary:
+  positives found:            5064 of 7069 (71.6%)
+  positives missed:           2005 of 7069 (28.4%)
+  correct positive alerts:    5064 of 17207 (29.4%)
+  false alarms on negatives:  12143 of 43667 (27.8%)
+
+Logistic regression PCA
+best params: {'logistic__C': 1e-05}
+cv f1: 0.42373237258625773
+ accuracy: 0.7392
+precision: 0.3050
+   recall: 0.6814
+       f1: 0.4213
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0    TN 32688    FP 10979
+actual 1     FN 2252     TP 4817
+
+Summary:
+  positives found:            4817 of 7069 (68.1%)
+  positives missed:           2252 of 7069 (31.9%)
+  correct positive alerts:    4817 of 15796 (30.5%)
+  false alarms on negatives:  10979 of 43667 (25.1%)

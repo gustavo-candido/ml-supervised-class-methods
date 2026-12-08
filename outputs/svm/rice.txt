@@ -1,0 +1,41 @@
+Dataset: rice (training 3048, test 762)
+
+SVM training size: 3048
+
+SVM (linear)
+best params: {'svc__C': 10}
+cv f1: 0.9201405351666961
+ accuracy: 0.9213
+precision: 0.8912
+   recall: 0.9294
+       f1: 0.9099
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0      TN 399       FP 37
+actual 1       FN 23      TP 303
+
+Summary:
+  positives found:            303 of 326 (92.9%)
+  positives missed:           23 of 326 (7.1%)
+  correct positive alerts:    303 of 340 (89.1%)
+  false alarms on negatives:  37 of 436 (8.5%)
+
+SVM (rbf)
+best params: {'svc__C': 1, 'svc__gamma': 0.01}
+cv f1: 0.918348909657321
+ accuracy: 0.9147
+precision: 0.8805
+   recall: 0.9264
+       f1: 0.9028
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0      TN 395       FP 41
+actual 1       FN 24      TP 302
+
+Summary:
+  positives found:            302 of 326 (92.6%)
+  positives missed:           24 of 326 (7.4%)
+  correct positive alerts:    302 of 343 (88.0%)
+  false alarms on negatives:  41 of 436 (9.4%)

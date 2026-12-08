@@ -1,0 +1,70 @@
+Dataset: rice (training 3048, test 762)
+
+Explained variance: [0.6526 0.2165] (total 0.8691)
+
+Loadings:
+                    PC1   PC2
+Area               0.46 -0.12
+Perimeter          0.46  0.06
+Major_Axis_Length  0.45  0.21
+Minor_Axis_Length  0.32 -0.57
+Eccentricity       0.23  0.67
+Convex_Area        0.46 -0.12
+Extent            -0.05 -0.39
+
+SVM PCA (linear)
+best params: {'svc__C': 0.01}
+cv f1: 0.9167503278781226
+ accuracy: 0.9121
+precision: 0.8843
+   recall: 0.9141
+       f1: 0.8989
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0      TN 397       FP 39
+actual 1       FN 28      TP 298
+
+Summary:
+  positives found:            298 of 326 (91.4%)
+  positives missed:           28 of 326 (8.6%)
+  correct positive alerts:    298 of 337 (88.4%)
+  false alarms on negatives:  39 of 436 (8.9%)
+
+SVM PCA (rbf)
+best params: {'svc__C': 1, 'svc__gamma': 0.01}
+cv f1: 0.9161188301848074
+ accuracy: 0.9134
+precision: 0.8869
+   recall: 0.9141
+       f1: 0.9003
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0      TN 398       FP 38
+actual 1       FN 28      TP 298
+
+Summary:
+  positives found:            298 of 326 (91.4%)
+  positives missed:           28 of 326 (8.6%)
+  correct positive alerts:    298 of 336 (88.7%)
+  false alarms on negatives:  38 of 436 (8.7%)
+
+Logistic regression PCA
+best params: {'logistic__C': 10}
+cv f1: 0.9167435301441978
+ accuracy: 0.9121
+precision: 0.8843
+   recall: 0.9141
+       f1: 0.8989
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0      TN 397       FP 39
+actual 1       FN 28      TP 298
+
+Summary:
+  positives found:            298 of 326 (91.4%)
+  positives missed:           28 of 326 (8.6%)
+  correct positive alerts:    298 of 337 (88.4%)
+  false alarms on negatives:  39 of 436 (8.9%)

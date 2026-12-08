@@ -1,0 +1,20 @@
+Dataset: diabetes (training 202944, test 50736)
+
+Logistic regression
+best params: {'logistic__C': 0.0001}
+cv f1: 0.4434931124735894
+ accuracy: 0.7319
+precision: 0.3103
+   recall: 0.7560
+       f1: 0.4400
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0    TN 31788    FP 11879
+actual 1     FN 1725     TP 5344
+
+Summary:
+  positives found:            5344 of 7069 (75.6%)
+  positives missed:           1725 of 7069 (24.4%)
+  correct positive alerts:    5344 of 17223 (31.0%)
+  false alarms on negatives:  11879 of 43667 (27.2%)

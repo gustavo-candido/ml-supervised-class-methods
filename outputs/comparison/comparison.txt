@@ -1,0 +1,257 @@
+
+SVM training size: 10000
+
+SVM (linear)
+best params: {'svc__C': 0.1}
+cv f1: 0.4372463410295744
+ accuracy: 0.7140
+precision: 0.3001
+   recall: 0.7905
+       f1: 0.4351
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0    TN 30635    FP 13032
+actual 1     FN 1481     TP 5588
+
+Summary:
+  positives found:            5588 of 7069 (79.0%)
+  positives missed:           1481 of 7069 (21.0%)
+  correct positive alerts:    5588 of 18620 (30.0%)
+  false alarms on negatives:  13032 of 43667 (29.8%)
+
+SVM (rbf)
+best params: {'svc__C': 1, 'svc__gamma': 0.01}
+cv f1: 0.4325453438974488
+ accuracy: 0.7031
+precision: 0.2939
+   recall: 0.8065
+       f1: 0.4308
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0    TN 29970    FP 13697
+actual 1     FN 1368     TP 5701
+
+Summary:
+  positives found:            5701 of 7069 (80.6%)
+  positives missed:           1368 of 7069 (19.4%)
+  correct positive alerts:    5701 of 19398 (29.4%)
+  false alarms on negatives:  13697 of 43667 (31.4%)
+
+Logistic regression
+best params: {'logistic__C': 0.0001}
+cv f1: 0.4434931124735894
+ accuracy: 0.7319
+precision: 0.3103
+   recall: 0.7560
+       f1: 0.4400
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0    TN 31788    FP 11879
+actual 1     FN 1725     TP 5344
+
+Summary:
+  positives found:            5344 of 7069 (75.6%)
+  positives missed:           1725 of 7069 (24.4%)
+  correct positive alerts:    5344 of 17223 (31.0%)
+  false alarms on negatives:  11879 of 43667 (27.2%)
+
+kNN (training size 10000, threshold 0.1393)
+      train f1   cv f1  cv f1 std
+k                                
+1       0.9986  0.2908     0.0116
+5       0.5008  0.3686     0.0131
+15      0.4786  0.4040     0.0151
+51      0.4352  0.4110     0.0182
+101     0.4312  0.4165     0.0181
+201     0.4269  0.4195     0.0158
+501     0.4284  0.4244     0.0130
+1001    0.4311  0.4309     0.0191
+1501    0.4341  0.4328     0.0119
+2001    0.4328  0.4319     0.0116
+3001    0.4281  0.4303     0.0089
+
+kNN on training sample
+best params: {'estimator__knn__n_neighbors': 1501}
+cv f1: 0.4328359162024295
+ accuracy: 0.7467
+precision: 0.3148
+   recall: 0.6956
+       f1: 0.4335
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0     TN 6498     FP 2109
+actual 1      FN 424      TP 969
+
+Summary:
+  positives found:            969 of 1393 (69.6%)
+  positives missed:           424 of 1393 (30.4%)
+  correct positive alerts:    969 of 3078 (31.5%)
+  false alarms on negatives:  2109 of 8607 (24.5%)
+
+kNN on test
+best params: {'estimator__knn__n_neighbors': 1501}
+cv f1: 0.4328359162024295
+ accuracy: 0.7491
+precision: 0.3181
+   recall: 0.7004
+       f1: 0.4375
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0    TN 33056    FP 10611
+actual 1     FN 2118     TP 4951
+
+Summary:
+  positives found:            4951 of 7069 (70.0%)
+  positives missed:           2118 of 7069 (30.0%)
+  correct positive alerts:    4951 of 15562 (31.8%)
+  false alarms on negatives:  10611 of 43667 (24.3%)
+
+===== Comparison: diabetes (test size 50736) =====
+                     accuracy  precision  recall      f1
+SVM linear             0.7140     0.3001  0.7905  0.4351
+SVM RBF                0.7031     0.2939  0.8065  0.4308
+Regressão logística    0.7319     0.3103  0.7560  0.4400
+kNN                    0.7491     0.3181  0.7004  0.4375
+
+McNemar tests (significance level 0.05 / number of pairs):
+                  A                   B  only A correct  only B correct  p-value  significant
+         SVM linear             SVM RBF            1546             994      0.0         True
+         SVM linear Regressão logística             701            1610      0.0         True
+         SVM linear                 kNN            1890            3674      0.0         True
+            SVM RBF Regressão logística            1053            2514      0.0         True
+            SVM RBF                 kNN            1801            4137      0.0         True
+Regressão logística                 kNN            1370            2245      0.0         True
+
+SVM training size: 3048
+
+SVM (linear)
+best params: {'svc__C': 10}
+cv f1: 0.9201405351666961
+ accuracy: 0.9213
+precision: 0.8912
+   recall: 0.9294
+       f1: 0.9099
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0      TN 399       FP 37
+actual 1       FN 23      TP 303
+
+Summary:
+  positives found:            303 of 326 (92.9%)
+  positives missed:           23 of 326 (7.1%)
+  correct positive alerts:    303 of 340 (89.1%)
+  false alarms on negatives:  37 of 436 (8.5%)
+
+SVM (rbf)
+best params: {'svc__C': 1, 'svc__gamma': 0.01}
+cv f1: 0.918348909657321
+ accuracy: 0.9147
+precision: 0.8805
+   recall: 0.9264
+       f1: 0.9028
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0      TN 395       FP 41
+actual 1       FN 24      TP 302
+
+Summary:
+  positives found:            302 of 326 (92.6%)
+  positives missed:           24 of 326 (7.4%)
+  correct positive alerts:    302 of 343 (88.0%)
+  false alarms on negatives:  41 of 436 (9.4%)
+
+Logistic regression
+best params: {'logistic__C': 10}
+cv f1: 0.9198313715951631
+ accuracy: 0.9213
+precision: 0.8889
+   recall: 0.9325
+       f1: 0.9102
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0      TN 398       FP 38
+actual 1       FN 22      TP 304
+
+Summary:
+  positives found:            304 of 326 (93.3%)
+  positives missed:           22 of 326 (6.7%)
+  correct positive alerts:    304 of 342 (88.9%)
+  false alarms on negatives:  38 of 436 (8.7%)
+
+kNN (training size 3048, threshold 0.4278)
+      train f1   cv f1  cv f1 std
+k                                
+1       1.0000  0.8753     0.0056
+5       0.9267  0.9054     0.0056
+15      0.9211  0.9149     0.0081
+51      0.9205  0.9156     0.0094
+101     0.9194  0.9177     0.0123
+201     0.9159  0.9155     0.0117
+501     0.9130  0.9129     0.0104
+1001    0.9115  0.9107     0.0103
+1501    0.9061  0.9062     0.0099
+2001    0.9002  0.9013     0.0076
+
+kNN on training sample
+best params: {'estimator__knn__n_neighbors': 101}
+cv f1: 0.917734327618874
+ accuracy: 0.9308
+precision: 0.9094
+   recall: 0.9310
+       f1: 0.9200
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0     TN 1623      FP 121
+actual 1       FN 90     TP 1214
+
+Summary:
+  positives found:            1214 of 1304 (93.1%)
+  positives missed:           90 of 1304 (6.9%)
+  correct positive alerts:    1214 of 1335 (90.9%)
+  false alarms on negatives:  121 of 1744 (6.9%)
+
+kNN on test
+best params: {'estimator__knn__n_neighbors': 101}
+cv f1: 0.917734327618874
+ accuracy: 0.9160
+precision: 0.8830
+   recall: 0.9264
+       f1: 0.9042
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0      TN 396       FP 40
+actual 1       FN 24      TP 302
+
+Summary:
+  positives found:            302 of 326 (92.6%)
+  positives missed:           24 of 326 (7.4%)
+  correct positive alerts:    302 of 342 (88.3%)
+  false alarms on negatives:  40 of 436 (9.2%)
+
+===== Comparison: rice (test size 762) =====
+                     accuracy  precision  recall      f1
+SVM linear             0.9213     0.8912  0.9294  0.9099
+SVM RBF                0.9147     0.8805  0.9264  0.9028
+Regressão logística    0.9213     0.8889  0.9325  0.9102
+kNN                    0.9160     0.8830  0.9264  0.9042
+
+McNemar tests (significance level 0.05 / number of pairs):
+                  A                   B  only A correct  only B correct  p-value  significant
+         SVM linear             SVM RBF               6               1   0.1250        False
+         SVM linear Regressão logística               1               1   1.0000        False
+         SVM linear                 kNN               8               4   0.3877        False
+            SVM RBF Regressão logística               0               5   0.0625        False
+            SVM RBF                 kNN               2               3   1.0000        False
+Regressão logística                 kNN               7               3   0.3438        False
+
+Figure saved to outputs/comparison/comparison.png

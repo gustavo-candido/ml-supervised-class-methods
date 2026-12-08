@@ -1,0 +1,34 @@
+Dataset: rice (training 3048, test 762)
+
+Summary statistics:
+                           mean      variance          std          min        median           max
+Area               12667.727559  3.001098e+06  1732.367706  7551.000000  12421.500000  18913.000000
+Perimeter            454.239180  1.267152e+03    35.597081   359.100006    448.852493    548.445984
+Major_Axis_Length    188.776222  3.044564e+02    17.448679   145.264465    185.810059    239.010498
+Minor_Axis_Length     86.313750  3.283081e+01     5.729817    59.532406     86.434647    107.542450
+Eccentricity           0.886871  4.333739e-04     0.020818     0.777233      0.889050      0.948007
+Convex_Area        12952.496850  3.157630e+06  1776.972042  7723.000000  12706.500000  19099.000000
+Extent                 0.661934  5.965828e-03     0.077239     0.497413      0.645361      0.861050
+
+Class distribution:
+       count  proportion
+Class                   
+0       2180    0.572178
+1       1630    0.427822
+
+Baseline (always predicts 0) on test:
+ accuracy: 0.5722
+precision: 0.0000
+   recall: 0.0000
+       f1: 0.0000
+
+Confusion matrix:
+         predicted 0 predicted 1
+actual 0      TN 436        FP 0
+actual 1      FN 326        TP 0
+
+Summary:
+  positives found:            0 of 326 (0.0%)
+  positives missed:           326 of 326 (100.0%)
+  correct positive alerts:    0 of 0 (n/a)
+  false alarms on negatives:  0 of 436 (0.0%)
